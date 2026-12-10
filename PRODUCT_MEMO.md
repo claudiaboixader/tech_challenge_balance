@@ -17,7 +17,7 @@ For the custom model, I introduced a positive weight parameter (pos_weight, rang
 After reviewing the first model results, the final models weretrained for 15 epochs, which was found to be sufficient, since later epochs did not significantly improve performance.
 
 ### Evaluation Set
-The evaluation set used for this task consists of 69 positive images and 67 negative samples. All of them were collected from my own smartphone, and they are screenshots of different apps, including social media, messaging, and video streaming platforms. The positive samples contain faces in various orientations, lighting conditions, and occlusions, while the negative samples include images without faces (people turned back, non-human objects). The evaluation set was designed to be representative of the real-world scenarios where the face detector would be deployed. 
+The evaluation set used for this task consists of 64 positive images and 69 negative samples. All of them were collected from my own smartphone, and they are screenshots of different apps, including social media, messaging, and video streaming platforms. The positive samples contain faces in various orientations, lighting conditions, and occlusions, while the negative samples include images without faces (people turned back, non-human objects). The evaluation set was designed to be representative of the real-world scenarios where the face detector would be deployed. 
 
 All the persons in the positive samples have given their consent to use their images for this project.
 
@@ -57,7 +57,7 @@ The results of evaluating both models on the custom screenshot dataset show that
 
 We had to keep the latency of the model below 30 ms on a smartphone, which means <12 ms on my laptop.
 
-To keep detection latency below this threshold, the input image resolution was reduced from roughly 2500 px on the long side (2532x1170) down to 480 px (480x222). For YuNet, downscaling to 480x222 cuts detection latency from 542 ms to 7.59 ms, but causes performance metrics to drop because faces in these screenshots are very small (Mean Area goes from around 0.001 to 0.0013). By contrast, custom_pw_2_5 achieved a lower detection latency of 21.25 ms (down from 52 ms) with no drop in performance metrics though its overall performance remains weaker than YuNet.
+To keep detection latency below this threshold, the input image resolution was reduced from roughly 2500 px on the long side (2532x1170) down to 480 px (480x222). For YuNet, downscaling to 480x222 cuts detection latency from 542 ms to 7.59 ms, but causes performance metrics to drop because faces in these screenshots are very small (Mean Area goes from around 0.001 to 0.0013). By contrast, custom_pw_2_5 achieved a lower detection latency of 19.75 ms (down from 52 ms) with no drop in performance metrics though its overall performance remains weaker than YuNet.
 
 | Model | Resolution | File Size (`< 2 MB`) | Laptop 1-Thread CPU (`< 30 ms`) | Recall | FNR | FPR | Precision | F1 Score | Accuracy | Mean Area | Boxes/Positive |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -70,7 +70,7 @@ Both models meet the 2 MB size requirement easily and both can run under the 30 
 
 Because this detector acts as a gate ahead of a heavier explicit-content classifier, high Recall (low FNR) is prioritized over low FPR so fewer positive samples are missed, accepting false alerts when necessary.
 
-Therefore, YuNet at 480x222 is the stronger detector for this gate and, taking into account the time invested in building the custom model (custom_pw_2_5), this outcome was expected. However, while it does not match YuNet's peak accuracy at full resolution, the gap is not massive and exploring other architectures or alternatives could close it or even surpass the baseline within the 30 ms and 2 MB constraints.
+Therefore, YuNet at 480x222 is the stronger detector for this gate and, taking into account the time invested in building the custom model (custom_pw_2_5), this outcome was expected. However, while the custom model does not match YuNet's peak accuracy at full resolution, the gap is not massive and exploring other architectures or alternatives could help close it or even surpass the baseline within the 30 ms and 2 MB constraints. Moreover, training with larger datasets and testing more parameters would probably also help to get a better model.
 
 
 ## Answers
