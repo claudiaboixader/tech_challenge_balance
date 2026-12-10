@@ -1,0 +1,15 @@
+import os
+
+__pycache__/
+*.py[cod]
+*$py.class
+.balance_tech
+*.onnx
+*.pt
+
+data/widerface/
+benchmarks/
+output/
+
+.idea/
+.vscode/
